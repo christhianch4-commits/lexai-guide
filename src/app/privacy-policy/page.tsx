@@ -59,12 +59,13 @@ export default function Page() {
         </p>
         <p>
           This Site displays ads served by Google AdSense and may work with
-          other third-party advertising networks. Google and other
-          third-party vendors use cookies to serve ads based on a
-          user&rsquo;s prior visits to this and other websites. Google&rsquo;s
-          use of advertising cookies enables it and its partners to serve
-          ads to our visitors based on their visit to this site and/or
-          other sites on the internet.
+          other third-party advertising networks. The AdSense library
+          itself loads on every visit — Google requires this to verify
+          site ownership — but it does not request or personalize an ad by
+          itself. Actually asking Google to fill an ad slot only happens
+          after you accept cookies. Once that happens, Google and other
+          third-party vendors may use cookies to serve ads based on a
+          user&rsquo;s prior visits to this and other websites.
         </p>
         <p>You have choices about this:</p>
         <ul>

@@ -3,7 +3,7 @@ import { Playfair_Display, DM_Sans, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CookieConsent from "@/components/layout/CookieConsent";
-import ConsentGatedAdsenseScript from "@/components/ads/ConsentGatedAdsenseScript";
+import AdsenseLoaderScript from "@/components/ads/AdsenseLoaderScript";
 import ConsentGatedAnalytics from "@/components/analytics/ConsentGatedAnalytics";
 import JsonLd from "@/components/seo/JsonLd";
 import { organizationSchema, SITE_URL } from "@/lib/schema";
@@ -66,7 +66,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-screen flex-col bg-paper text-ink antialiased">
         <JsonLd data={organizationSchema()} />
-        <ConsentGatedAdsenseScript />
+        <AdsenseLoaderScript />
         <ConsentGatedAnalytics />
         <Navbar />
         <main className="flex-1">{children}</main>
