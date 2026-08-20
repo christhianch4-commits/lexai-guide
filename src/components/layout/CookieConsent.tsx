@@ -22,8 +22,8 @@ export default function CookieConsent() {
           <span className="mr-1.5" aria-hidden="true">
             🍪
           </span>
-          We use cookies for basic site analytics and, only with your
-          consent, to show relevant ads. See our{" "}
+          We use cookies, only with your consent, for site analytics and
+          to show relevant ads. See our{" "}
           <Link href="/privacy-policy/" className="link-underline text-ink">
             Privacy Policy
           </Link>{" "}

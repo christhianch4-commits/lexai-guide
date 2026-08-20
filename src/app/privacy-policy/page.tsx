@@ -30,21 +30,33 @@ export default function Page() {
             enter is not sent to or stored on our servers.
           </li>
           <li>
-            <strong>Usage data.</strong> Like most websites, we automatically
-            collect standard analytics data — pages visited, approximate
-            location by IP address, device and browser type, and referral
-            source — through tools like Google Analytics.
+            <strong>Usage data.</strong> Where you&rsquo;ve consented (see
+            below), we collect standard analytics data — pages visited,
+            approximate location by IP address, device and browser type,
+            and referral source — through Google Analytics. IP addresses
+            are anonymized before storage. Nothing is collected until you
+            accept cookies.
           </li>
           <li>
             <strong>Cookies and similar technologies.</strong> We and our
             advertising partners use cookies, web beacons, and similar
-            technologies for site functionality, analytics, and — where you
-            have consented — ad personalization. See{" "}
+            technologies for analytics and — only where you have consented
+            — ad personalization. Strictly necessary cookies (e.g. for
+            remembering your cookie choice) are set regardless. See{" "}
             <em>Advertising &amp; Cookies</em> below.
           </li>
         </ul>
 
-        <h2>Advertising &amp; Cookies</h2>
+        <h2>Analytics, Advertising &amp; Cookies</h2>
+        <p>
+          We use Google Analytics, only after you accept cookies, to
+          understand which guides are useful and how people navigate the
+          Site. You can opt out of Google Analytics specifically with{" "}
+          <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">
+            Google&rsquo;s browser add-on
+          </a>
+          .
+        </p>
         <p>
           This Site displays ads served by Google AdSense and may work with
           other third-party advertising networks. Google and other
