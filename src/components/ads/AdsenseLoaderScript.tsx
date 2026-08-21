@@ -1,19 +1,20 @@
-import Script from "next/script";
-
 const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
 
 /**
  * Loads the AdSense library unconditionally (not gated on cookie
  * consent) whenever NEXT_PUBLIC_ADSENSE_CLIENT is set.
  *
- * This is deliberately different from how ad *requests* are handled:
- * Google's site-verification crawler fetches raw HTML without running
- * client-side JS, so a script that only appears after a user clicks
- * "Accept" is invisible to it — which is exactly why verification can
- * fail even though everything works for real visitors. The
- * <meta name="google-adsense-account"> tag (in RootLayout) and this
- * script are the two things Google checks for ownership verification,
- * so both need to be present in the initial server-rendered HTML.
+ * Deliberately a plain native <script> tag, NOT next/script's <Script>
+ * component. next/script's "afterInteractive"/"lazyOnload" strategies
+ * don't render a real <script> element into the server-sent HTML at
+ * all — they only leave a <link rel="preload"> hint and inject the
+ * actual tag client-side after hydration. Google's site-verification
+ * crawler fetches raw HTML without running JS, so that hint is
+ * invisible to it, which is exactly why verification can fail even
+ * though everything works for real visitors. A native <script> tag
+ * from a Server Component, by contrast, is part of the literal HTML
+ * response — visible to any crawler, no JS execution required — while
+ * still loading asynchronously (`async`) so it never blocks rendering.
  *
  * This script tag alone doesn't request or render an ad — it only
  * defines `window.adsbygoogle`. Actually asking Google to fill a slot
@@ -26,11 +27,10 @@ export default function AdsenseLoaderScript() {
   if (!adsenseClient) return null;
 
   return (
-    <Script
+    <script
       async
       src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
       crossOrigin="anonymous"
-      strategy="afterInteractive"
     />
   );
 }
