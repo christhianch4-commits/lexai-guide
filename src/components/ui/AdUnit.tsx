@@ -13,6 +13,20 @@ const SIZES = {
 
 type AdPosition = keyof typeof SIZES;
 
+// One real ad unit per placement — create each in AdSense (Ads > By ad
+// unit > Display ads) and drop its numeric slot ID in here via env var.
+// A position with no slot ID configured yet renders nothing at all
+// (see canServe below) rather than an empty reserved box, so placements
+// activate independently as you create each ad unit — no "half wired"
+// state ever ships.
+const SLOT_IDS: Record<AdPosition, string | undefined> = {
+  hero: process.env.NEXT_PUBLIC_ADSENSE_SLOT_HERO,
+  "mid-1": process.env.NEXT_PUBLIC_ADSENSE_SLOT_MID_1,
+  "mid-2": process.env.NEXT_PUBLIC_ADSENSE_SLOT_MID_2,
+  "above-footer": process.env.NEXT_PUBLIC_ADSENSE_SLOT_ABOVE_FOOTER,
+  sidebar: process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR,
+};
+
 declare global {
   interface Window {
     adsbygoogle?: Record<string, unknown>[];
@@ -23,20 +37,21 @@ const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
 
 /**
  * AdSense unit wrapper. Renders nothing at all — no box, no "Advertisement"
- * label, no placeholder text, in dev or in production — until there's a
- * real ad to show (NEXT_PUBLIC_ADSENSE_CLIENT is set AND the visitor has
- * accepted cookies). Shipping placeholder "ad slot" chrome anywhere a real
- * visitor or reviewer can see it reads as an unfinished template and
- * serves no functional purpose, so it's off entirely rather than
- * environment-gated.
+ * label — until this exact placement has a real, Google-issued ad unit AND
+ * the visitor has accepted cookies. A made-up `data-ad-slot` value (e.g.
+ * "lexai-hero") is worse than showing nothing: `adsbygoogle.push({})` still
+ * runs and reserves the full ad height, but Google can't resolve a slot
+ * that doesn't exist, so visitors who accept cookies see a large blank gap
+ * instead of an ad. Real slot IDs avoid that entirely.
  *
- * Once you have an approved AdSense account:
- * 1. Set NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX
- * 2. Replace the `data-ad-slot` values below with real slot IDs from
- *    your AdSense dashboard (one per placement).
- * The loader script (in RootLayout) and the adsbygoogle.push() call
- * below are both already wired — the ad simply starts rendering in this
- * exact spot, no other code changes needed.
+ * Setup once you have an approved AdSense account:
+ * 1. NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX (already set)
+ * 2. In AdSense: Ads > By ad unit > Display ads > Create ad unit — one per
+ *    placement (hero, mid-1, mid-2, above-footer, sidebar). Each gives you
+ *    a numeric slot ID.
+ * 3. Set the matching env var (NEXT_PUBLIC_ADSENSE_SLOT_HERO, etc.) to that
+ *    ID. That placement goes live on the next deploy — the others stay
+ *    invisible until you do the same for them.
  */
 export default function AdUnit({
   position,
@@ -46,10 +61,11 @@ export default function AdUnit({
   sticky?: boolean;
 }) {
   const size = SIZES[position];
+  const slotId = SLOT_IDS[position];
   const insRef = useRef<HTMLModElement>(null);
   const pushed = useRef(false);
   const consent = useConsent();
-  const canServe = Boolean(adsenseClient) && consent === "accepted";
+  const canServe = Boolean(adsenseClient) && Boolean(slotId) && consent === "accepted";
 
   useEffect(() => {
     if (!canServe || pushed.current) return;
@@ -79,7 +95,7 @@ export default function AdUnit({
         className="adsbygoogle"
         style={{ display: "block", width: size.w, maxWidth: "100%" }}
         data-ad-client={adsenseClient}
-        data-ad-slot={`lexai-${position}`}
+        data-ad-slot={slotId}
         data-ad-format="auto"
         data-full-width-responsive="true"
       />
