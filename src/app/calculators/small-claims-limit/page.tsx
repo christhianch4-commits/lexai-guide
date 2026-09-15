@@ -8,7 +8,7 @@ import FAQAccordion from "@/components/ui/FAQAccordion";
 import RelatedArticles from "@/components/article/RelatedArticles";
 import JsonLd from "@/components/seo/JsonLd";
 import { getArticle, ARTICLES } from "@/lib/articles";
-import { webApplicationSchema } from "@/lib/schema";
+import { webApplicationSchema, breadcrumbSchema } from "@/lib/schema";
 
 const article = getArticle("calculators", "small-claims-limit")!;
 
@@ -41,6 +41,12 @@ export default function Page() {
     (a) => a.status === "published" && a.pillar !== "calculators"
   ).slice(0, 3);
 
+  const breadcrumbItems = [
+    { label: "Home", href: "/" },
+    { label: "Calculators", href: "/calculators/" },
+    { label: article.title },
+  ];
+
   return (
     <>
       <JsonLd
@@ -50,13 +56,10 @@ export default function Page() {
           article.href
         )}
       />
+      <JsonLd data={breadcrumbSchema(breadcrumbItems)} />
       <div className="container-page pb-20 pt-10 md:pt-14">
         <Breadcrumb
-          items={[
-            { label: "Home", href: "/" },
-            { label: "Calculators", href: "/calculators/" },
-            { label: article.title },
-          ]}
+          items={breadcrumbItems}
         />
         <h1 className="text-display-h1 mt-4 max-w-2xl text-ink">{article.title}</h1>
         <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">{article.dek}</p>

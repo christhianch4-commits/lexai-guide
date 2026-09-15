@@ -7,7 +7,7 @@ import QuickAnswerBox from "@/components/ui/QuickAnswerBox";
 import AdUnit from "@/components/ui/AdUnit";
 import JsonLd from "@/components/seo/JsonLd";
 import { STATES, getStateBySlug, formatUsd, NATIONAL_MEDIANS } from "@/lib/states";
-import { articleSchema } from "@/lib/schema";
+import { articleSchema, breadcrumbSchema } from "@/lib/schema";
 import type { ArticleMeta } from "@/lib/types";
 
 // This route is reached at /[state]-legal-guide/ via a rewrite in
@@ -91,17 +91,18 @@ export default async function Page({ params }: Props) {
     .sort((a, b) => Math.abs(a.smallClaimsLimit - state.smallClaimsLimit) - Math.abs(b.smallClaimsLimit - state.smallClaimsLimit))
     .slice(0, 3);
 
+  const breadcrumbItems = [
+    { label: "Home", href: "/" },
+    { label: "By State", href: "/states/" },
+    { label: state.name },
+  ];
+
   return (
     <>
       <JsonLd data={articleSchema(pseudoArticle)} />
+      <JsonLd data={breadcrumbSchema(breadcrumbItems)} />
       <div className="container-page pb-20 pt-10 md:pt-14">
-        <Breadcrumb
-          items={[
-            { label: "Home", href: "/" },
-            { label: "By State", href: "/states/" },
-            { label: state.name },
-          ]}
-        />
+        <Breadcrumb items={breadcrumbItems} />
 
         <div className="mt-4 flex items-center gap-4">
           <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-ink font-mono text-lg font-medium text-paper md:h-16 md:w-16 md:text-xl">

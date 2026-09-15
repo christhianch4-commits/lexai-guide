@@ -28,6 +28,7 @@ export function articleSchema(article: ArticleMeta) {
     datePublished: article.datePublished,
     dateModified: article.dateModified,
     url: `${SITE_URL}${article.href}`,
+    image: `${SITE_URL}/opengraph-image.png`,
     author: {
       "@type": "Organization",
       name: `${SITE_NAME} Legal Team`,
@@ -78,15 +79,17 @@ export function webApplicationSchema(name: string, description: string, path: st
   };
 }
 
-export function breadcrumbSchema(items: { label: string; href: string }[]) {
+export function breadcrumbSchema(items: { label: string; href?: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    // The current (last) crumb usually has no href — Google's spec
+    // allows omitting `item` for it, since it's just the page you're on.
     itemListElement: items.map((item, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: item.label,
-      item: `${SITE_URL}${item.href}`,
+      ...(item.href ? { item: `${SITE_URL}${item.href}` } : {}),
     })),
   };
 }

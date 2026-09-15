@@ -1,4 +1,6 @@
 import Breadcrumb from "@/components/ui/Breadcrumb";
+import JsonLd from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export default function PillarHero({
   icon,
@@ -11,10 +13,13 @@ export default function PillarHero({
   title: string;
   description: string;
 }) {
+  const breadcrumbItems = [{ label: "Home", href: "/" }, { label: eyebrow }];
+
   return (
     <header className="border-b border-mist bg-paper-raised">
+      <JsonLd data={breadcrumbSchema(breadcrumbItems)} />
       <div className="container-page py-12 md:py-16">
-        <Breadcrumb items={[{ label: "Home", href: "/" }, { label: eyebrow }]} />
+        <Breadcrumb items={breadcrumbItems} />
         <div className="mt-4 flex items-start gap-4">
           <span
             className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-authority-soft text-2xl md:h-16 md:w-16 md:text-3xl"
