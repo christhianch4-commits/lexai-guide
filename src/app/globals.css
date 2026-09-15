@@ -10,7 +10,10 @@
   --color-ink: #0f1923; /* near-black blue — headlines, navbar */
   --color-paper: #f8f6f1; /* warm cream — main background */
   --color-authority: #1b4f72; /* deep navy — CTAs, active links, accents */
-  --color-signal: #e8533a; /* coral red — urgent badges, highlights */
+  /* Darkened from the original #e8533a, which read at only 3.39:1 on
+     paper — below the 4.5:1 WCAG AA minimum for the small caption/label
+     text this color is used for (e.g. SectionHeading eyebrows). */
+  --color-signal: #cd3218; /* coral red — urgent badges, highlights */
   --color-mist: #e4e8ec; /* light blue-grey — borders, dividers, cards */
 
   /* Derived surface tones (same 5-hue family, not new colors) */
