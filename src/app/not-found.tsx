@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+// Next.js already injects <meta name="robots" content="noindex"> on any
+// page that returns a 404 status, so this only needs title/description.
+export const metadata: Metadata = {
+  title: { absolute: "Page Not Found | LexAI Guide" },
+  description: "The page you're looking for doesn't exist or hasn't been published yet.",
+};
 
 export default function NotFound() {
   return (
