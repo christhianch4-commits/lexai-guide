@@ -11,6 +11,7 @@ export default function SecurityDepositChecker() {
   const [deductionAmount, setDeductionAmount] = useState("");
   const [daysSinceMoveOut, setDaysSinceMoveOut] = useState("");
   const [receivedList, setReceivedList] = useState<"yes" | "no" | "">("");
+  const [daysUntilListReceived, setDaysUntilListReceived] = useState("");
   const [stateSlug, setStateSlug] = useState("");
 
   const state = STATES.find((s) => s.slug === stateSlug);
@@ -19,6 +20,7 @@ export default function SecurityDepositChecker() {
     const deposit = parseFloat(depositAmount);
     const deduction = parseFloat(deductionAmount);
     const days = parseInt(daysSinceMoveOut, 10);
+    const listDays = parseInt(daysUntilListReceived, 10);
 
     if (!state || !deposit || isNaN(days) || !receivedList) return null;
 
@@ -41,6 +43,17 @@ export default function SecurityDepositChecker() {
       };
     }
 
+    // receivedList === "yes" from here — but "received" doesn't mean
+    // "on time". A list that arrived after the deadline is treated the
+    // same as never receiving one in most states.
+    if (!isNaN(listDays) && listDays > deadline) {
+      return {
+        tone: "problem",
+        title: "The list arrived after the deadline",
+        body: `${state.name} gives landlords ${deadline} days to send an itemized deduction list. Yours arrived on day ${listDays} — ${listDays - deadline} day${listDays - deadline === 1 ? "" : "s"} late. In most states, missing this deadline means your landlord forfeits the right to deduct anything, regardless of what the list says — you may be owed the full ${formatUsd(deposit)} back, sometimes doubled or tripled as a penalty.`,
+      };
+    }
+
     if (!isNaN(deduction) && deduction >= deposit) {
       return {
         tone: "problem",
@@ -54,7 +67,7 @@ export default function SecurityDepositChecker() {
       title: "Review each line item",
       body: `Your landlord sent an itemized list within the ${deadline}-day window, which meets the basic requirement. That doesn't mean every deduction is valid — normal wear and tear (faded paint, worn carpet, minor scuffs) can never legally be deducted. Compare each charge against move-in photos if you have them.`,
     };
-  }, [depositAmount, deductionAmount, daysSinceMoveOut, receivedList, state]);
+  }, [depositAmount, deductionAmount, daysSinceMoveOut, receivedList, daysUntilListReceived, state]);
 
   const toneStyles: Record<Verdict["tone"], string> = {
     ok: "border-authority bg-authority-soft",
@@ -134,6 +147,24 @@ export default function SecurityDepositChecker() {
           </select>
         </div>
       </div>
+
+      {receivedList === "yes" && (
+        <div className="mt-5">
+          <label htmlFor="sd-list-days" className="text-sm font-medium text-ink">
+            Days after move-out it arrived{" "}
+            <span className="font-normal text-ink-soft">(if known)</span>
+          </label>
+          <input
+            id="sd-list-days"
+            type="number"
+            min="0"
+            value={daysUntilListReceived}
+            onChange={(e) => setDaysUntilListReceived(e.target.value)}
+            placeholder="10"
+            className="mt-2 w-full rounded-md border border-mist bg-paper px-4 py-3.5 text-base text-ink outline-none focus-visible:outline-2 focus-visible:outline-authority"
+          />
+        </div>
+      )}
 
       <div className="mt-5">
         <label htmlFor="sd-state" className="text-sm font-medium text-ink">
