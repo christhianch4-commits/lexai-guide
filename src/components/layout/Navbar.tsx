@@ -44,12 +44,17 @@ export default function Navbar() {
       }`}
     >
       <div className="container-page flex h-16 items-center justify-between md:h-20">
-        <Link href="/" className="flex items-baseline gap-1 shrink-0">
-          <span className="font-display text-xl font-bold tracking-tight text-ink md:text-2xl">
-            LexAI
+        <Link href="/" className="flex items-center gap-2 shrink-0">
+          <span className="text-xl md:text-2xl" aria-hidden="true">
+            ⚖️
           </span>
-          <span className="font-body text-lg font-light text-ink-soft md:text-xl">
-            Guide
+          <span className="flex items-baseline gap-1">
+            <span className="font-display text-xl font-bold tracking-tight text-ink md:text-2xl">
+              LexAI
+            </span>
+            <span className="font-body text-lg font-light text-ink-soft md:text-xl">
+              Guide
+            </span>
           </span>
         </Link>
 
