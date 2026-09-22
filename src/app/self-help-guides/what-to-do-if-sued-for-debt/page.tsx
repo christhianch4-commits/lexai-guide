@@ -251,7 +251,7 @@ export default function Page() {
             <FAQAccordion items={faqs} />
 
             <div className="mt-10">
-              <VerdictBox>
+              <VerdictBox id="bottom-line">
                 <p>
                   File your Answer before the deadline — that single action
                   prevents the worst outcome (default judgment) and buys you

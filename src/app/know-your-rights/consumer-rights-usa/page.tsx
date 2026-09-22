@@ -316,7 +316,7 @@ export default function Page() {
             <FAQAccordion items={faqs} />
 
             <div className="mt-10">
-              <VerdictBox>
+              <VerdictBox id="bottom-line">
                 <p>
                   The rights that actually protect you as a consumer are
                   specific and situational — a return policy is store

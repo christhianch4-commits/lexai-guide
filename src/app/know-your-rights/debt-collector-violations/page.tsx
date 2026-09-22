@@ -403,7 +403,7 @@ export default function Page() {
             <FAQAccordion items={faqs} />
 
             <div className="mt-10">
-              <VerdictBox>
+              <VerdictBox id="bottom-line">
                 <p>
                   Owing a debt doesn&rsquo;t forfeit your right to be
                   treated legally during collection. If a collector has

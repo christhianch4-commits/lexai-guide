@@ -247,7 +247,7 @@ export default function Page() {
             <FAQAccordion items={faqs} />
 
             <div className="mt-10">
-              <VerdictBox>
+              <VerdictBox id="bottom-line">
                 <p>
                   DoNotPay isn't the only bot in town, and after the FTC's
                   2025 order over its &ldquo;AI lawyer&rdquo; claims, it

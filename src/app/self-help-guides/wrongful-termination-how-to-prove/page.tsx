@@ -285,7 +285,7 @@ export default function Page() {
             <FAQAccordion items={faqs} />
 
             <div className="mt-10">
-              <VerdictBox>
+              <VerdictBox id="bottom-line">
                 <p>
                   At-will employment sets a low bar for employers, but it's
                   not a blank check. If your termination followed closely

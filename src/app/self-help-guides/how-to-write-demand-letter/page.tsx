@@ -252,7 +252,7 @@ export default function Page() {
             <FAQAccordion items={faqs} />
 
             <div className="mt-10">
-              <VerdictBox>
+              <VerdictBox id="bottom-line">
                 <p>
                   Write the letter, be specific about the amount and the
                   deadline, and send it certified mail. It costs almost

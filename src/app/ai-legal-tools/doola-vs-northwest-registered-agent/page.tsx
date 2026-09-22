@@ -224,7 +224,7 @@ export default function Page() {
             <FAQAccordion items={faqs} />
 
             <div className="mt-10">
-              <VerdictBox>
+              <VerdictBox id="bottom-line">
                 <p>
                   This isn't really a head-to-head — it's two services
                   built for different founders. If you're a non-US resident

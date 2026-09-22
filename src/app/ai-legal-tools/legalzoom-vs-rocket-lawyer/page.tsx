@@ -248,7 +248,7 @@ export default function Page() {
             <FAQAccordion items={faqs} />
 
             <div className="mt-10">
-              <VerdictBox>
+              <VerdictBox id="bottom-line">
                 <p>
                   Neither service is objectively better — they're built for
                   different usage patterns. If you need exactly one document

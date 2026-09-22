@@ -199,7 +199,7 @@ export default function Page() {
             <FAQAccordion items={faqs} />
 
             <div className="mt-10">
-              <VerdictBox>
+              <VerdictBox id="bottom-line">
                 <p>
                   An ignored demand letter isn't a wall — it's a fork in the
                   road, and every path from here is a normal, well-worn

@@ -278,7 +278,7 @@ export default function Page() {
             <FAQAccordion items={faqs} />
 
             <div className="mt-10">
-              <VerdictBox>
+              <VerdictBox id="bottom-line">
                 <p>
                   If you&rsquo;re forming a US LLC as a non-resident,{" "}
                   <strong>Doola</strong> is purpose-built for that exact

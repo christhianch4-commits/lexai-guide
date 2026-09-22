@@ -253,7 +253,7 @@ export default function Page() {
             <FAQAccordion items={faqs} />
 
             <div className="mt-10">
-              <VerdictBox>
+              <VerdictBox id="bottom-line">
                 <p>
                   At-will gives your employer wide latitude on <em>how</em>{" "}
                   and <em>when</em> to end things — it never gives them

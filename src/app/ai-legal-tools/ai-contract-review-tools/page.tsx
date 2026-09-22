@@ -225,7 +225,7 @@ export default function Page() {
             <FAQAccordion items={faqs} />
 
             <div className="mt-10">
-              <VerdictBox>
+              <VerdictBox id="bottom-line">
                 <p>
                   AI contract review tools are a real productivity gain for
                   clause detection and a fast first pass — the accuracy

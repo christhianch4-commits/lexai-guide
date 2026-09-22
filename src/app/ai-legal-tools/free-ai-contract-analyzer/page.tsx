@@ -239,7 +239,7 @@ export default function Page() {
             <FAQAccordion items={faqs} />
 
             <div className="mt-10">
-              <VerdictBox>
+              <VerdictBox id="bottom-line">
                 <p>
                   No credit card, no account, and no risky clause left
                   unflagged — for a fast first pass, free tools genuinely

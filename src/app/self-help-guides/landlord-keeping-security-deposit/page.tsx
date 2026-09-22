@@ -256,7 +256,7 @@ export default function Page() {
             <FAQAccordion items={faqs} />
 
             <div className="mt-10">
-              <VerdictBox>
+              <VerdictBox id="bottom-line">
                 <p>
                   Check your state&rsquo;s deadline first — that single
                   number usually decides the whole case. If it&rsquo;s

@@ -294,7 +294,7 @@ export default function Page() {
             <FAQAccordion items={faqs} />
 
             <div className="mt-10">
-              <VerdictBox>
+              <VerdictBox id="bottom-line">
                 <p>
                   If you're in California, start with the state's free DROP
                   tool — it's a genuine step-change over the old

@@ -288,7 +288,7 @@ export default function Page() {
             <FAQAccordion items={faqs} />
 
             <div className="mt-10">
-              <VerdictBox>
+              <VerdictBox id="bottom-line">
                 <p>
                   Your lease is not the final word on your rights as a
                   tenant — state law sits above it, and most of the
