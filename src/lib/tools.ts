@@ -32,7 +32,7 @@ export const TOOLS: ToolReview[] = [
     name: "Rocket Lawyer",
     category: "Subscription Legal Service",
     rating: 4.1,
-    priceLabel: "~$39.99/mo membership",
+    priceLabel: "From $149/yr membership",
     bestFor: "Ongoing access to a real attorney for quick questions",
     pros: [
       "Membership includes unlimited document edits",
