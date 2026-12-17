@@ -31,7 +31,7 @@ export function articleSchema(article: ArticleMeta) {
     image: `${SITE_URL}/opengraph-image.png`,
     author: {
       "@type": "Organization",
-      name: `${SITE_NAME} Legal Team`,
+      name: SITE_NAME,
       url: SITE_URL,
     },
     publisher: {

@@ -10,7 +10,7 @@ import FAQAccordion from "@/components/ui/FAQAccordion";
 import JsonLd from "@/components/seo/JsonLd";
 import { getArticle, ARTICLES } from "@/lib/articles";
 import { articleSchema } from "@/lib/schema";
-import { PRIORITY_STATES } from "@/lib/states";
+import { PRIORITY_STATES, stateHref } from "@/lib/states";
 
 const article = getArticle("self-help-guides", "landlord-keeping-security-deposit")!;
 
@@ -284,7 +284,7 @@ export default function Page() {
                 {PRIORITY_STATES.map((s) => (
                   <Link
                     key={s.slug}
-                    href={`/${s.slug}-legal-guide/`}
+                    href={stateHref(s.slug)}
                     className="rounded-full border border-mist px-3.5 py-1.5 text-sm text-ink transition-colors duration-200 hover:border-authority hover:text-authority"
                   >
                     {s.name}

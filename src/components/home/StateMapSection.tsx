@@ -1,7 +1,7 @@
 import Link from "next/link";
 import SectionHeading from "@/components/ui/SectionHeading";
 import USStateMap from "@/components/map/USStateMap";
-import { PRIORITY_STATES } from "@/lib/states";
+import { PRIORITY_STATES, stateHref } from "@/lib/states";
 
 export default function StateMapSection() {
   return (
@@ -24,7 +24,7 @@ export default function StateMapSection() {
           {PRIORITY_STATES.map((state) => (
             <Link
               key={state.slug}
-              href={`/${state.slug}-legal-guide/`}
+              href={stateHref(state.slug)}
               className="link-underline text-sm font-medium text-ink"
             >
               {state.name}

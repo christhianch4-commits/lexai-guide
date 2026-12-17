@@ -9,7 +9,7 @@ import AdUnit from "@/components/ui/AdUnit";
 import FAQAccordion from "@/components/ui/FAQAccordion";
 import JsonLd from "@/components/seo/JsonLd";
 import { getArticle, ARTICLES } from "@/lib/articles";
-import { STATES, formatUsd } from "@/lib/states";
+import { STATES, formatUsd, stateHref } from "@/lib/states";
 import { articleSchema } from "@/lib/schema";
 
 const article = getArticle("know-your-rights", "tenant-rights-by-state")!;
@@ -239,7 +239,7 @@ export default function Page() {
                   {STATES.map((state, i) => (
                     <tr key={state.slug} className={i % 2 === 1 ? "bg-paper" : "bg-paper-raised"}>
                       <td className="px-4 py-3 font-medium text-ink">
-                        <Link href={`/${state.slug}-legal-guide/`} className="link-underline">
+                        <Link href={stateHref(state.slug)} className="link-underline">
                           {state.name}
                         </Link>
                       </td>

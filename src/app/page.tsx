@@ -7,7 +7,6 @@ import StateMapSection from "@/components/home/StateMapSection";
 import CalculatorsSection from "@/components/home/CalculatorsSection";
 import TemplatesSection from "@/components/home/TemplatesSection";
 import LatestGuides from "@/components/home/LatestGuides";
-import NewsletterCTA from "@/components/home/NewsletterCTA";
 import AdUnit from "@/components/ui/AdUnit";
 import { ARTICLES, getLatestArticles } from "@/lib/articles";
 
@@ -42,7 +41,6 @@ export default function Home() {
 
       <TemplatesSection />
       <LatestGuides latest={latest} trending={trending} />
-      <NewsletterCTA />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ARTICLES } from "@/lib/articles";
 
 const SOLVER_OPTIONS = [
   { icon: "🏠", label: "Landlord Issues", anchor: "#problem-landlord" },
@@ -7,8 +8,10 @@ const SOLVER_OPTIONS = [
   { icon: "📄", label: "Need a Document", anchor: "#problem-document" },
 ];
 
+const PUBLISHED_COUNT = ARTICLES.filter((a) => a.status === "published").length;
+
 const STATS = [
-  { icon: "📋", value: "140+", label: "Guides" },
+  { icon: "📋", value: String(PUBLISHED_COUNT), label: "Guides & Tools" },
   { icon: "🗺️", value: "50", label: "States" },
   { icon: "🤖", value: "6", label: "AI Tools Reviewed" },
   { icon: "⭐", value: "Free", label: "Templates" },

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { STATES, NATIONAL_MEDIANS } from "@/lib/states";
+import { STATES, NATIONAL_MEDIANS, stateHref } from "@/lib/states";
 
 export default function StatuteOfLimitationsCalculator() {
   const [stateSlug, setStateSlug] = useState("");
@@ -58,7 +58,7 @@ export default function StatuteOfLimitationsCalculator() {
               specifically.
             </p>
             <Link
-              href={`/${state.slug}-legal-guide/`}
+              href={stateHref(state.slug)}
               className="link-underline mt-4 inline-flex items-center gap-1 text-sm font-medium text-authority"
             >
               View full {state.name} guide →

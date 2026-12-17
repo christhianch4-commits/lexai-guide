@@ -74,6 +74,14 @@ export function getStateBySlug(slug: string): StateData | undefined {
 export const PRIORITY_STATES = STATES.filter((s) => s.priority);
 
 /**
+ * Every state's figures live in one comparison table on /states/, with
+ * an anchor per state. Use this instead of building state URLs by hand.
+ */
+export function stateHref(slug: string): string {
+  return `/states/#${slug}`;
+}
+
+/**
  * 50-state medians, used to give each state page genuine comparative
  * context ("above the national median of...") instead of just
  * restating that state's own numbers in isolation.

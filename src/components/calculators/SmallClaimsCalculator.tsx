@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { STATES, formatUsd } from "@/lib/states";
+import { STATES, formatUsd, stateHref } from "@/lib/states";
 
 export default function SmallClaimsCalculator() {
   const [stateSlug, setStateSlug] = useState("");
@@ -55,7 +55,7 @@ export default function SmallClaimsCalculator() {
               claim amount.
             </p>
             <Link
-              href={`/${state.slug}-legal-guide/`}
+              href={stateHref(state.slug)}
               className="link-underline mt-4 inline-flex items-center gap-1 text-sm font-medium text-authority"
             >
               View full {state.name} guide →

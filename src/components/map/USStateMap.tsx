@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { STATES } from "@/lib/states";
 import { STATE_GRID, GRID_COLS, GRID_ROWS } from "@/lib/stateGrid";
-import { formatUsd } from "@/lib/states";
+import { formatUsd, stateHref } from "@/lib/states";
 import type { StateData } from "@/lib/types";
 
 export default function USStateMap() {
@@ -26,7 +26,7 @@ export default function USStateMap() {
           className="mt-2 w-full rounded-md border border-mist bg-paper-raised px-4 py-3 text-[15px] text-ink"
           defaultValue=""
           onChange={(e) => {
-            if (e.target.value) router.push(`/${e.target.value}-legal-guide/`);
+            if (e.target.value) router.push(stateHref(e.target.value));
           }}
         >
           <option value="" disabled>
@@ -43,7 +43,7 @@ export default function USStateMap() {
           {STATES.filter((s) => s.priority).map((s) => (
             <Link
               key={s.slug}
-              href={`/${s.slug}-legal-guide/`}
+              href={stateHref(s.slug)}
               className="rounded-full border border-mist bg-paper-raised px-3.5 py-1.5 text-sm text-ink transition-colors duration-200 hover:border-authority hover:text-authority"
             >
               {s.name}
@@ -61,7 +61,7 @@ export default function USStateMap() {
             gridTemplateRows: `repeat(${GRID_ROWS}, 34px)`,
           }}
           role="group"
-          aria-label="Map of US states — click a state to view its legal guide"
+          aria-label="Map of US states — click a state to see its figures"
         >
           {STATES.map((state) => {
             const pos = STATE_GRID[state.abbr];
@@ -70,7 +70,7 @@ export default function USStateMap() {
             return (
               <Link
                 key={state.slug}
-                href={`/${state.slug}-legal-guide/`}
+                href={stateHref(state.slug)}
                 onMouseEnter={() => setActive(state)}
                 onFocus={() => setActive(state)}
                 style={{ gridColumn: pos.col, gridRow: pos.row }}
@@ -110,23 +110,20 @@ export default function USStateMap() {
             </div>
           </dl>
           <Link
-            href={`/${activeState.slug}-legal-guide/`}
+            href={stateHref(activeState.slug)}
             className="link-underline mt-4 inline-flex items-center gap-1 text-sm font-medium text-authority"
           >
-            View full guide →
+            See {activeState.name} in the 50-state table →
           </Link>
-          <p className="mt-4 border-t border-mist pt-3 text-caption-mono text-ink-soft/60">
-            {activeState.priority ? "● Full guide available" : "● State data available"}
-          </p>
         </div>
       </div>
 
       <div className="mt-4 hidden items-center gap-4 text-caption-mono text-ink-soft/60 md:flex">
         <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-[2px] bg-authority" /> Full guide
+          <span className="h-2.5 w-2.5 rounded-[2px] bg-authority" /> Most searched
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-[2px] bg-mist" /> State data
+          <span className="h-2.5 w-2.5 rounded-[2px] bg-mist" /> Other states
         </span>
       </div>
     </div>

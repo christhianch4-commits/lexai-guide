@@ -9,18 +9,30 @@ const nextConfig: NextConfig = {
   // already assumes. Files with an extension (ads.txt, sitemap.xml) are
   // exempt automatically, so verification/sitemap submission are unaffected.
   trailingSlash: true,
-  // "/[state]-legal-guide/" isn't a valid App Router folder name (a
-  // dynamic segment can't share a folder with a literal suffix), so the
-  // actual page lives at /state-guide/[state]/ and gets rewritten here.
-  async rewrites() {
+  // The old one-page-per-state template (/texas-legal-guide/ etc.) was
+  // merged into the 50-state comparison table on /states/. Send any old
+  // link or search result straight to that state's row.
+  async redirects() {
     return [
       {
         source: "/:state-legal-guide",
-        destination: "/state-guide/:state",
+        destination: "/states/#:state",
+        permanent: true,
       },
       {
         source: "/:state-legal-guide/",
-        destination: "/state-guide/:state",
+        destination: "/states/#:state",
+        permanent: true,
+      },
+      {
+        source: "/state-guide/:state",
+        destination: "/states/#:state",
+        permanent: true,
+      },
+      {
+        source: "/state-guide/:state/",
+        destination: "/states/#:state",
+        permanent: true,
       },
     ];
   },

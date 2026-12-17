@@ -1,7 +1,10 @@
 import Link from "next/link";
 import CookieSettingsLink from "@/components/layout/CookieSettingsLink";
 import { PILLARS } from "@/lib/pillars";
-import { PRIORITY_STATES } from "@/lib/states";
+import { PRIORITY_STATES, stateHref } from "@/lib/states";
+import { ARTICLES } from "@/lib/articles";
+
+const PUBLISHED_COUNT = ARTICLES.filter((a) => a.status === "published").length;
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -21,7 +24,7 @@ export default function Footer() {
               lawyer — or don&rsquo;t need one.
             </p>
             <p className="signature-line mt-6 text-xs text-paper/50">
-              <span className="text-paper/70">140+</span> guides ·{" "}
+              <span className="text-paper/70">{PUBLISHED_COUNT}</span> guides and tools ·{" "}
               <span className="text-paper/70">50</span> states ·{" "}
               <span className="text-paper/70">free</span> templates
             </p>
@@ -53,7 +56,7 @@ export default function Footer() {
               {PRIORITY_STATES.slice(0, 6).map((state) => (
                 <li key={state.slug}>
                   <Link
-                    href={`/${state.slug}-legal-guide/`}
+                    href={stateHref(state.slug)}
                     className="text-sm text-paper/75 transition-colors duration-200 hover:text-paper"
                   >
                     {state.name}

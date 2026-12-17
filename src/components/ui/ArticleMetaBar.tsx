@@ -25,10 +25,6 @@ export default function ArticleMetaBar({
         |
       </span>
       <span>⏱ {readingTime} min read</span>
-      <span aria-hidden="true" className="text-mist">
-        |
-      </span>
-      <span>✅ Reviewed by LexAI Legal Team</span>
       <span aria-hidden="true" className="hidden text-mist sm:inline">
         |
       </span>
