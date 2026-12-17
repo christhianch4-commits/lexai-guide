@@ -32,15 +32,17 @@ export default function Page() {
         <h2>How We Work</h2>
         <ul>
           <li>
-            <strong>We test what we recommend.</strong> Our AI tool reviews
-            are based on running the same tasks through every platform we
-            cover, checkout flow included.
+            <strong>We say where our reviews come from.</strong> Our AI tool
+            reviews compare each platform&rsquo;s published features,
+            pricing, and terms, and say so when we&rsquo;ve used a tool
+            ourselves.
           </li>
           <li>
-            <strong>We cite real sources.</strong> State-specific figures —
-            small claims limits, deposit deadlines, statutes of limitations
-            — are compiled from published court and statutory information,
-            reviewed on a regular basis.
+            <strong>We work from official sources.</strong> State-specific
+            figures — small claims limits, deposit deadlines, statutes of
+            limitations — are compiled from published state statutes and
+            court self-help pages. See{" "}
+            <a href="/editorial-policy/">how we write our guides</a>.
           </li>
           <li>
             <strong>We tell you when to stop reading and call a lawyer.</strong>{" "}

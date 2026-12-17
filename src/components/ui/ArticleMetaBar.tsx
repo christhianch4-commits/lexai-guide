@@ -18,6 +18,19 @@ export default function ArticleMetaBar({
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[13.5px] leading-relaxed text-ink-soft">
       <span>
+        By{" "}
+        <a
+          href="/editorial-policy/"
+          rel="author"
+          className="underline decoration-mist underline-offset-2 hover:text-ink"
+        >
+          LexAI Guide Editorial Team
+        </a>
+      </span>
+      <span aria-hidden="true" className="text-mist">
+        |
+      </span>
+      <span>
         📅 Updated{" "}
         <time dateTime={dateModified}>{formatted}</time>
       </span>
